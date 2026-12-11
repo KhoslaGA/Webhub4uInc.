@@ -10,6 +10,11 @@ import { SERVICES } from "@/data/services";
 import { localBusinessLd, faqLd, breadcrumbLd } from "@/lib/schema";
 import styles from "@/components/sections/new/LocationPage.module.css";
 
+// Only slugs from generateStaticParams exist. Without this, an unknown slug
+// renders on demand inside the root loading.js boundary, so notFound() arrives
+// after a 200 has been streamed (200 + noindex instead of a real 404).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CITY_SLUGS.map((city) => ({ city }));
 }
