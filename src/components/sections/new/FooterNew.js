@@ -35,6 +35,7 @@ const FooterNew = () => (
           <p className={styles.colTitle}>Company</p>
           <Link href="/about">About</Link>
           <Link href="/projects">Portfolio</Link>
+          <Link href="/blogs">Insights</Link>
           <Link href="/guarantee">Guarantee</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/faq">FAQ</Link>
