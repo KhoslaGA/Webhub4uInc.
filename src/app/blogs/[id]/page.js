@@ -8,6 +8,11 @@ import { breadcrumbLd } from "@/lib/schema";
 import { BUSINESS, AUTHOR } from "@/lib/business";
 import styles from "@/components/sections/new/BlogPost.module.css";
 
+// Only slugs from generateStaticParams exist. Without this, an unknown slug
+// renders on demand inside the root loading.js boundary, so notFound() arrives
+// after a 200 has been streamed (200 + noindex instead of a real 404).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getPostSlugs().map((id) => ({ id }));
 }
