@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { contactEmailBody, contactEmailHref } from "@/lib/contactEmail.mjs";
-import { CONTACT_SERVICES, BUDGETS, TIMINGS, contactService } from "@/lib/contactOptions.mjs";
+import { BUDGETS, TIMINGS } from "@/lib/contactOptions.mjs";
+import { MANUAL_SERVICES, manualService } from "@/lib/manualEnquiry.mjs";
 import styles from "./ContactForm.module.css";
 
 const ContactForm = ({ initialService = "not-sure", demo = false, source = "" }) => {
   const [form, setForm] = useState({
     name: "", email: "", phone: "", business: "",
-    service: contactService(initialService)?.value || "not-sure",
+    service: manualService(initialService)?.value || "not-sure",
     budget: BUDGETS[0], timing: TIMINGS[0], message: "",
   });
   const context = { demo, source };
@@ -53,7 +54,7 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "" })
       </div>
       <label>What can we help with?
         <select name="service" value={form.service} onChange={update("service")}>
-          {CONTACT_SERVICES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+          {MANUAL_SERVICES.map(s =><option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
       </label>
       <label>What would you like to build or improve? (optional)

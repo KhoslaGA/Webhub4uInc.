@@ -1,4 +1,4 @@
-import { contactService } from "./contactOptions.mjs";
+import { manualService } from "./manualEnquiry.mjs";
 
 // Offer-page (demo) wording, keyed by the SELECTED service so the subject,
 // opener and "Interested in" line always describe the same thing. Any other
@@ -9,7 +9,7 @@ const DEMO_COPY = {
 };
 
 export function contactEmailCopy(form, { demo = false } = {}) {
-  const service = contactService(form.service);
+  const service = manualService(form.service);
   return (demo && DEMO_COPY[service?.value]) || { subject: `Project enquiry — ${service?.label || "Let's talk"}`, opener: "Hi Webhub4U, I'd like to discuss a project." };
 }
 
@@ -18,7 +18,7 @@ export function contactEmailBody(form, { demo = false, source = "" } = {}) {
     contactEmailCopy(form, { demo }).opener,
     `Name: ${form.name.trim()}`,
     `Email: ${form.email.trim()}`,
-    `Interested in: ${contactService(form.service)?.label || "Not sure yet"}`,
+    `Interested in: ${manualService(form.service)?.label || "Not sure yet"}`,
     form.business.trim() && `Business: ${form.business.trim()}`,
     form.phone.trim() && `Phone: ${form.phone.trim()}`,
     `Budget: ${form.budget}`,
