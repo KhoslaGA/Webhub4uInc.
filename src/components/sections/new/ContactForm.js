@@ -7,7 +7,7 @@ import { BUDGETS, TIMINGS } from "@/lib/contactOptions.mjs";
 import { MANUAL_SERVICES, manualService } from "@/lib/manualEnquiry.mjs";
 import styles from "./ContactForm.module.css";
 
-const ContactForm = ({ initialService = "not-sure", demo = false, source = "" }) => {
+const ContactForm = ({ initialService = "not-sure", demo = false, source = "", heading, submitLabel }) => {
   const [form, setForm] = useState({
     name: "", email: "", phone: "", business: "",
     service: manualService(initialService)?.value || "not-sure",
@@ -16,27 +16,39 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "" })
   const context = { demo, source };
   const [notice, setNotice] = useState("");
   const [showBrief, setShowBrief] = useState(false);
+  // Bumped on EVERY clipboard denial so the fallback is focused and fully
+  // selected each time, not only the first time it appears.
+  const [briefFocus, setBriefFocus] = useState(0);
+  // Each copy attempt takes a ticket; any edit, retry or draft open retires it,
+  // so a late clipboard result can never overwrite newer status or focus.
+  const copyTicket = useRef(0);
   const briefRef = useRef(null);
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
   useEffect(() => {
-    if (showBrief) { briefRef.current?.focus(); briefRef.current?.select(); }
-  }, [showBrief]);
+    if (briefFocus) { briefRef.current?.focus(); briefRef.current?.select(); }
+  }, [briefFocus]);
   const update = (key) => (e) => {
+    copyTicket.current += 1;
     setForm(current => ({ ...current, [key]: e.target.value }));
     setNotice("");
   };
   const submit = (e) => {
     e.preventDefault();
+    copyTicket.current += 1;
     setNotice("Your email app should open with your brief. Review it and press Send there to complete your enquiry.");
     window.location.href = contactEmailHref(form, BUSINESS.email, context);
   };
   const copy = async () => {
+    const ticket = ++copyTicket.current;
     try {
       await navigator.clipboard.writeText(contactEmailBody(form, context));
+      if (ticket !== copyTicket.current) return;
       setNotice(`Brief copied. Paste it into an email to ${BUSINESS.email} and send it when you're ready.`);
     } catch {
+      if (ticket !== copyTicket.current) return;
       setShowBrief(true);
+      setBriefFocus(count => count + 1);
       setNotice("Select and copy your brief below, then paste it into an email to us.");
     }
   };
@@ -45,7 +57,7 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "" })
     <form className={`wh ${styles.form}`} onSubmit={submit} aria-label="Project enquiry">
       <div className={styles.intro}>
         <p className="wh-eyebrow">A simple starting point</p>
-        <h2>{demo ? "Ask about a demo." : "Email us your project brief."}</h2>
+        <h2>{heading || (demo ? "Ask about a demo." : "Email us your project brief.")}</h2>
         <p>Just your name and email to start. Add as much detail as you have.</p>
       </div>
       <div className={styles.row}>
@@ -75,7 +87,7 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "" })
       </details>
       <noscript><p>Email us directly at <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.</p></noscript>
       <div className={styles.actions}>
-        <button type="submit" disabled={!ready} className="wh-btn wh-btn--primary">{demo ? "Open demo email" : "Open email draft"} <span aria-hidden="true">↗</span></button>
+        <button type="submit" disabled={!ready} className="wh-btn wh-btn--primary">{submitLabel || (demo ? "Open demo email" : "Open email draft")} <span aria-hidden="true">↗</span></button>
         <button type="button" disabled={!ready} className={styles.copy} onClick={copy}>Copy brief</button>
       </div>
       <p className={styles.handoff}>Opens your email app with your details filled in. Review and send it there. Nothing is submitted through this page.</p>
