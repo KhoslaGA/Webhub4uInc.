@@ -1,7 +1,8 @@
 import ContactForm from "./ContactForm";
-import { DEMO_SOURCES } from "@/lib/demoOptions.mjs";
+import { manualOrigin } from "@/lib/manualEnquiry.mjs";
 
 // Direct email is the owner-selected lead channel until an automated provider is connected.
-export default function DemoRequestForm({ source = "webhub4u.com/ai-receptionist" }) {
-  return <ContactForm initialService="ai-receptionist" demo source={DEMO_SOURCES.includes(source) ? source : "webhub4u.com"} />;
+// heading/submitLabel let an offer page describe itself; omitted, the AI demo wording stays.
+export default function DemoRequestForm({ source = "webhub4u.com/ai-receptionist", initialService = "ai-receptionist", heading, submitLabel }) {
+  return <ContactForm initialService={initialService} demo source={manualOrigin(source)} heading={heading} submitLabel={submitLabel} />;
 }
