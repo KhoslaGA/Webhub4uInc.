@@ -88,7 +88,7 @@ for (const path of ["/ai-receptionist#demo", "/lp/ai-receptionist-google#lp-demo
   await page.getByLabel("Name", { exact: true }).fill("Synthetic Reviewer");
   await page.getByLabel("Email", { exact: true }).fill("reviewer@example.com");
   await page.getByRole("button", { name: "Open demo email" }).click();
-  await expect(page.getByRole("status")).toContainText("press Send there");
+  await expect(page.getByRole("form", { name: "Project enquiry" }).getByRole("status")).toContainText("press Send there");
   expect(submissions).toBe(0);
 });
 
@@ -166,7 +166,7 @@ test.describe("missed-call text-back enquiry", () => {
 
   test("W3 AI receptionist page and campaign routes keep their exact demo draft", async ({ page }) => {
     const mailtos = await captureMailto(page);
-    for (const [path, source] of [["/ai-receptionist#demo", "webhub4u.com/ai-receptionist"], ["/lp/ai-receptionist-google#lp-demo", "lp-google-a"], ["/lp/ai-receptionist-google?v=b#lp-demo", "lp-google-b"], ["/lp/ai-receptionist-meta#lp-demo", "lp-meta-a"]]) {
+    for (const [path, source] of [["/ai-receptionist#demo", "webhub4u.com/ai-receptionist"], ["/lp/ai-receptionist-google#lp-demo", "lp-google-a"], ["/lp/ai-receptionist-google?v=b#lp-demo", "lp-google-b"], ["/lp/ai-receptionist-meta#lp-demo", "lp-meta-a"], ["/lp/ai-receptionist-meta?v=b#lp-demo", "lp-meta-b"]]) {
       await page.goto(path);
       const form = page.getByRole("form", { name: "Project enquiry" });
       await expect(form.getByLabel("What can we help with?")).toHaveValue("ai-receptionist");
@@ -241,6 +241,7 @@ const FORM_PATHS = [
   ["/lp/ai-receptionist-google#lp-demo", "Open demo email"],
   ["/lp/ai-receptionist-google?v=b#lp-demo", "Open demo email"],
   ["/lp/ai-receptionist-meta#lp-demo", "Open demo email"],
+  ["/lp/ai-receptionist-meta?v=b#lp-demo", "Open demo email"],
   ["/contact#project-enquiry", "Open email draft"],
 ];
 const COPIED = /^Brief copied\./;

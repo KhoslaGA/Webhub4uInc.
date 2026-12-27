@@ -1,0 +1,177 @@
+{
+  "schema": "test-evidence/observed/v1",
+  "suite": "SAMPLE-rate-family-sites",
+  "evidenceKind": "sample",
+  "notice": "SAMPLE. Every result in this file is invented for placeholder cases. No TermRates, LifeRate or HealthRate page was opened, built or tested to produce it. It demonstrates the checker and is not coverage of any site.",
+  "runs": [
+    {
+      "run": "sample-desktop",
+      "revision": "sample:not-a-real-revision",
+      "environment": {
+        "key": "desktop-1440",
+        "facts": {
+          "viewport": "1440x900"
+        }
+      },
+      "tool": "sample (hand-written)",
+      "results": [
+        {
+          "id": "SAMPLE-TR-01",
+          "title": "placeholder case 1 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-02",
+          "title": "placeholder case 2 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-03",
+          "title": "placeholder case 3 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-04",
+          "title": "placeholder case 4 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-01",
+          "title": "placeholder case 1 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-02",
+          "title": "placeholder case 2 (LifeRate) - no page opened",
+          "status": "passed",
+          "attempts": [
+            "failed",
+            "passed"
+          ]
+        },
+        {
+          "id": "SAMPLE-LR-03",
+          "title": "placeholder case 3 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-04",
+          "title": "placeholder case 4 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-01",
+          "title": "placeholder case 1 (HealthRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-02",
+          "title": "placeholder case 2 (HealthRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-03",
+          "title": "placeholder case 3 (HealthRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-04",
+          "title": "placeholder case 4 (HealthRate) - no page opened",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "sample-mobile",
+      "revision": "sample:not-a-real-revision",
+      "environment": {
+        "key": "mobile-390",
+        "facts": {
+          "viewport": "390x844"
+        }
+      },
+      "tool": "sample (hand-written)",
+      "results": [
+        {
+          "id": "SAMPLE-TR-01",
+          "title": "placeholder case 1 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-02",
+          "title": "placeholder case 2 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-03",
+          "title": "placeholder case 3 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-TR-04",
+          "title": "placeholder case 4 (TermRates) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-01",
+          "title": "placeholder case 1 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-02",
+          "title": "placeholder case 2 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-03",
+          "title": "placeholder case 3 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-LR-04",
+          "title": "placeholder case 4 (LifeRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-01",
+          "title": "placeholder case 1 (HealthRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-02",
+          "title": "placeholder case 2 (HealthRate) - no page opened",
+          "status": "failed"
+        },
+        {
+          "id": "SAMPLE-HR-03",
+          "title": "placeholder case 3 (HealthRate) - no page opened",
+          "status": "passed"
+        },
+        {
+          "id": "SAMPLE-HR-04",
+          "title": "placeholder case 4 (HealthRate) - no page opened",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "sample-mobile-retry",
+      "retryOf": "sample-mobile",
+      "revision": "sample:not-a-real-revision",
+      "environment": {
+        "key": "mobile-390",
+        "facts": {
+          "viewport": "390x844"
+        }
+      },
+      "tool": "sample (hand-written)",
+      "results": [
+        {
+          "id": "SAMPLE-HR-02",
+          "title": "placeholder case 2 (HealthRate) - no page opened",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

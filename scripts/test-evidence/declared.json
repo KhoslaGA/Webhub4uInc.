@@ -1,0 +1,47 @@
+{
+  "schema": "test-evidence/declared/v1",
+  "suite": "webhub-baseline",
+  "evidenceKind": "actual",
+  "environments": [
+    {
+      "key": "chromium",
+      "facts": {
+        "nodeMajor": 22
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "WH-ROI-320",
+      "title": "Blank start, eligible enquiries, loss and reset at 320px"
+    },
+    {
+      "id": "WH-ROI-390",
+      "title": "Blank start, eligible enquiries, loss and reset at 390px"
+    },
+    {
+      "id": "WH-ROI-768",
+      "title": "Blank start, eligible enquiries, loss and reset at 768px"
+    },
+    {
+      "id": "WH-ROI-1440",
+      "title": "Blank start, eligible enquiries, loss and reset at 1440px"
+    },
+    {
+      "id": "WH-AI-320",
+      "title": "Blank start, eligible enquiries, loss and reset at 320px"
+    },
+    {
+      "id": "WH-AI-390",
+      "title": "Blank start, eligible enquiries, loss and reset at 390px"
+    },
+    {
+      "id": "WH-AI-768",
+      "title": "Blank start, eligible enquiries, loss and reset at 768px"
+    },
+    {
+      "id": "WH-AI-1440",
+      "title": "Blank start, eligible enquiries, loss and reset at 1440px"
+    }
+  ]
+}

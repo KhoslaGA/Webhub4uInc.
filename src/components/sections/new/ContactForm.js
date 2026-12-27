@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { contactEmailBody, contactEmailHref } from "@/lib/contactEmail.mjs";
 import { BUDGETS, TIMINGS } from "@/lib/contactOptions.mjs";
-import { MANUAL_SERVICES, manualService } from "@/lib/manualEnquiry.mjs";
+import { MANUAL_SERVICES, manualService, isBlankName, BLANK_NAME_MESSAGE } from "@/lib/manualEnquiry.mjs";
 import styles from "./ContactForm.module.css";
 
 const ContactForm = ({ initialService = "not-sure", demo = false, source = "", heading, submitLabel }) => {
@@ -23,12 +23,19 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "", h
   // so a late clipboard result can never overwrite newer status or focus.
   const copyTicket = useRef(0);
   const briefRef = useRef(null);
+  const nameRef = useRef(null);
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
   useEffect(() => {
     if (briefFocus) { briefRef.current?.focus(); briefRef.current?.select(); }
   }, [briefFocus]);
   const update = (key) => (e) => {
+    // An empty name is caught by `required`; a whitespace-only one is not.
+    if (key === "name") {
+      const blank = isBlankName(e.target.value);
+      e.target.setCustomValidity(e.target.value && blank ? BLANK_NAME_MESSAGE : "");
+      if (blank) setShowBrief(false);
+    }
     copyTicket.current += 1;
     setForm(current => ({ ...current, [key]: e.target.value }));
     setNotice("");
@@ -40,6 +47,8 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "", h
     window.location.href = contactEmailHref(form, BUSINESS.email, context);
   };
   const copy = async () => {
+    // The brief needs a real name too: same check as the email draft.
+    if (!nameRef.current?.reportValidity()) return;
     const ticket = ++copyTicket.current;
     try {
       await navigator.clipboard.writeText(contactEmailBody(form, context));
@@ -61,7 +70,7 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "", h
         <p>Just your name and email to start. Add as much detail as you have.</p>
       </div>
       <div className={styles.row}>
-        <label>Name<input required name="name" maxLength={120} autoComplete="name" value={form.name} onChange={update("name")} placeholder="Your name" /></label>
+        <label>Name<input ref={nameRef} required name="name" maxLength={120} autoComplete="name" value={form.name} onChange={update("name")} placeholder="Your name" /></label>
         <label>Email<input required name="email" maxLength={254} autoComplete="email" type="email" value={form.email} onChange={update("email")} placeholder="you@business.com" /></label>
       </div>
       <label>What can we help with?
