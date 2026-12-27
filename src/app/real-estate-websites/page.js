@@ -11,7 +11,7 @@ import { REAL_ESTATE } from "@/lib/business";
 import { faqLd } from "@/lib/schema";
 import styles from "@/components/sections/new/RealEstatePage.module.css";
 
-const PREVIEW_HREF = "/contact?service=real-estate-websites#project-enquiry";
+const PREVIEW_HREF = "/contact?service=real-estate-websites&from=real-estate-websites#project-enquiry";
 
 export const metadata = {
   title: "Cinematic Real Estate & Cottage Rental Websites | Webhub4U",

@@ -1,40 +1,13 @@
 import Script from "next/script";
+import AnalyticsConsent from "./AnalyticsConsent";
 import RouteChangeTracker from "./RouteChangeTracker";
 
-/**
- * GA4 + Meta Pixel, entirely env-driven. Nothing loads unless the matching
- * env var is set, so this is safe to ship dormant and activates the moment
- * you add the IDs in Vercel + redeploy.
- *
- *   NEXT_PUBLIC_GA_ID           e.g. G-XXXXXXXXXX
- *   NEXT_PUBLIC_META_PIXEL_ID   e.g. 123456789012345
- *
- * Conversion events fire through src/lib/analytics.js `track()` to both gtag
- * and fbq. The Pixel loads now (dormant until ID set) so every 2026 visitor
- * becomes a 2027 retargeting-audience member from day one.
- */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 export default function Analytics() {
   return (
     <>
-      {GA_ID && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}');
-            `}
-          </Script>
-        </>
-      )}
+      <AnalyticsConsent />
 
       {PIXEL_ID && (
         <>
@@ -64,7 +37,7 @@ export default function Analytics() {
         </>
       )}
 
-      <RouteChangeTracker />
+      {PIXEL_ID && <RouteChangeTracker />}
     </>
   );
 }

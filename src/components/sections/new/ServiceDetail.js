@@ -6,7 +6,7 @@ import { SERVICE_PAGES, servicePath } from "@/data/servicePages";
 import styles from "./ServiceDetail.module.css";
 
 export default function ServiceDetail({ service }) {
-  const contact = `/contact?service=${service.slug}`;
+  const contact = `/contact?service=${service.slug}&from=${service.slug}`;
   return (
     <PageShell>
       <JsonLd data={serviceLd(service)} />

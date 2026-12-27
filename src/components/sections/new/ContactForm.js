@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { draftEvent } from "@/lib/enquiryAttribution.mjs";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 import { contactEmailBody, contactEmailHref } from "@/lib/contactEmail.mjs";
@@ -7,13 +8,13 @@ import { BUDGETS, TIMINGS } from "@/lib/contactOptions.mjs";
 import { MANUAL_SERVICES, manualService, isBlankName, BLANK_NAME_MESSAGE } from "@/lib/manualEnquiry.mjs";
 import styles from "./ContactForm.module.css";
 
-const ContactForm = ({ initialService = "not-sure", demo = false, source = "", heading, submitLabel }) => {
+const ContactForm = ({ initialService = "not-sure", demo = false, source = "", testCampaign = "", heading, submitLabel }) => {
   const [form, setForm] = useState({
     name: "", email: "", phone: "", business: "",
     service: manualService(initialService)?.value || "not-sure",
     budget: BUDGETS[0], timing: TIMINGS[0], message: "",
   });
-  const context = { demo, source };
+  const context = { demo, source, testCampaign };
   const [notice, setNotice] = useState("");
   const [showBrief, setShowBrief] = useState(false);
   // Bumped on EVERY clipboard denial so the fallback is focused and fully
@@ -44,6 +45,9 @@ const ContactForm = ({ initialService = "not-sure", demo = false, source = "", h
     e.preventDefault();
     copyTicket.current += 1;
     setNotice("Your email app should open with your brief. Review it and press Send there to complete your enquiry.");
+    if (window.webhubAnalyticsConsent === true) {
+      draftEvent(window.gtag, source, form.service, testCampaign);
+    }
     window.location.href = contactEmailHref(form, BUSINESS.email, context);
   };
   const copy = async () => {
