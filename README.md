@@ -36,7 +36,7 @@ npm start        # serve the build
 
 Copy `.env.example` and set what you need (everything degrades gracefully if unset):
 
-- `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` — analytics (dormant until set)
+- `NEXT_PUBLIC_WEBHUB_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` — analytics (dormant until set)
 - `GHL_WEBHOOK_URL` — forward leads to GoHighLevel (else falls back to Resend)
 - `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` — email delivery
 
@@ -49,3 +49,9 @@ Canonical business facts (NAP, phone, offer pricing) live in `src/lib/business.j
 - City pages must stay genuinely unique per city (no thin doorway pages).
 
 © Webhub4u Inc. All rights reserved.
+
+### Webhub analytics
+
+Only set NEXT_PUBLIC_WEBHUB_GA_ID on production for a verified, dedicated web stream with enhanced measurement disabled. Keep the legacy variable unset on all deployments. Previews omit the consent control. GA loads only after a visitor allows analytics. Privacy settings let visitors withdraw. Draft requests count as intent only. Match a delivered email separately. Exclude internal_test traffic from commercial reports.
+
+For a local opt-in check, run `NEXT_PUBLIC_WEBHUB_GA_ID=G-WHTEST0001 npm run build && npx playwright test -c playwright.analytics.config.mjs`. Tests intercept the tag locally. Rebuild without this variable for the normal browser suite. Never deploy the test build.

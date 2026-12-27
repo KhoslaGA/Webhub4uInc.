@@ -13,7 +13,7 @@ export function contactEmailCopy(form, { demo = false } = {}) {
   return (demo && DEMO_COPY[service?.value]) || { subject: `Project enquiry — ${service?.label || "Let's talk"}`, opener: "Hi Webhub4U, I'd like to discuss a project." };
 }
 
-export function contactEmailBody(form, { demo = false, source = "" } = {}) {
+export function contactEmailBody(form, { demo = false, source = "", testCampaign = "" } = {}) {
   return [
     contactEmailCopy(form, { demo }).opener,
     `Name: ${form.name.trim()}`,
@@ -25,6 +25,7 @@ export function contactEmailBody(form, { demo = false, source = "" } = {}) {
     `Timing: ${form.timing}`,
     form.message.trim() && `Project outline:\n${form.message.trim()}`,
     source && `Website page: ${source}`,
+    testCampaign && `Internal QA campaign: ${testCampaign}`,
   ].filter(Boolean).join("\n\n");
 }
 

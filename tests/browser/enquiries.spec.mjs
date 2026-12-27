@@ -179,7 +179,7 @@ test.describe("missed-call text-back enquiry", () => {
     }
   });
 
-  test("W4 standard contact draft is unchanged and adds no page line", async ({ page }) => {
+  test("W4 standard contact keeps the project subject and identifies contact", async ({ page }) => {
     const mailtos = await captureMailto(page);
     for (const [query, label] of [["", "Not sure yet"], ["?service=seo", "SEO & local search"], ["?service=ai-receptionist", "AI receptionist"]]) {
       await page.goto(`/contact${query}#project-enquiry`);
@@ -189,7 +189,7 @@ test.describe("missed-call text-back enquiry", () => {
       await form.getByRole("button", { name: "Open email draft" }).click();
       await expect.poll(() => mailtos.length).toBe(before + 1);
       const draft = decode(mailtos.at(-1));
-      expect({ subject: draft.subject, opener: draft.opener, interest: draft.interest, source: draft.source }).toEqual({ subject: `Project enquiry — ${label}`, opener: "Hi Webhub4U, I'd like to discuss a project.", interest: label, source: undefined });
+      expect({ subject: draft.subject, opener: draft.opener, interest: draft.interest, source: draft.source }).toEqual({ subject: `Project enquiry — ${label}`, opener: "Hi Webhub4U, I'd like to discuss a project.", interest: label, source: "webhub4u.com/contact" });
     }
   });
 

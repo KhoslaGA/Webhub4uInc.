@@ -1,9 +1,12 @@
 "use client";
 import { useSearchParams } from "next/navigation";
+import { entryPage, campaign } from "@/lib/enquiryAttribution.mjs";
 import ContactForm from "./ContactForm";
 
 export default function ContactFormFromUrl() {
   const searchParams = useSearchParams();
   const service = searchParams.get("service") || "not-sure";
-  return <ContactForm key={service} initialService={service} />;
+  const source = entryPage(searchParams.get("from"));
+  const testCampaign = campaign(searchParams);
+  return <ContactForm key={[source, service, testCampaign].join(":")} initialService={service} source={source} testCampaign={testCampaign} />;
 }
