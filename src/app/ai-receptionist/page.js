@@ -146,7 +146,7 @@ export default function AiReceptionist() {
               Make after-hours enquiries <span className="wh-em">easier to handle.</span>
             </h1>
             <p className={styles.heroSub}>
-              Every missed call is a missed job. Your AI receptionist answers on
+              Some missed calls turn into lost jobs. Your AI receptionist answers on
               the first ring — day or night — texts back missed calls, and books
               the work straight into your calendar. You just show up.
             </p>
@@ -219,10 +219,10 @@ export default function AiReceptionist() {
             See it in <span className="wh-em">dollars.</span>
           </h2>
           <p className={styles.roiSub}>
-            Most of our clients recover the monthly cost with a single saved
-            job. Slide in your numbers.
+            Put in your own numbers. The math keeps what&apos;s at stake apart from
+            what extra completed jobs would keep after costs.
           </p>
-          <RoiCalculator monthlyCost={monthly} />
+          <RoiCalculator monthlyCost={monthly} setupCost={setup} />
         </div>
       </section>
 

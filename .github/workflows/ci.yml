@@ -44,6 +44,18 @@ jobs:
       - name: Verify forms and responsive journeys (mock providers)
         run: npm run test:browser
 
+      - name: Check named recovery scenarios against the tested revision
+        run: |
+          node --test scripts/test-evidence/*.test.mjs
+          bash scripts/test-evidence/baseline.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-evidence
+          path: reports/baseline/
+          if-no-files-found: ignore
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

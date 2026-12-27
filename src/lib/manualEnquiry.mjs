@@ -14,3 +14,8 @@ export const manualService = (value) => MANUAL_SERVICES.find((service) => servic
 export const MANUAL_ORIGINS = [...DEMO_SOURCES, "webhub4u.com/missed-call-text-back"];
 // Unknown or tampered origins fall back to the bare domain, never free text.
 export const manualOrigin = (source) => (MANUAL_ORIGINS.includes(source) ? source : "webhub4u.com");
+
+// A name made only of spaces, tabs, no-break/ideographic spaces or zero-width
+// characters is blank: `required` alone lets it through.
+export const isBlankName = (value) => !/[^\s\u200B-\u200D\u2060\uFEFF]/.test(value ?? "");
+export const BLANK_NAME_MESSAGE = "Please enter your name.";
