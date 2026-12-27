@@ -77,14 +77,17 @@ function start() {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  command("js", new Date());
-  command("config", code, {
+  const settings = {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: cleanLocation(),
     page_referrer: document.referrer ? new URL(document.referrer).origin : "",
-  });
+  };
+  // Apply these to automatic tag initialization as well as the explicit destination.
+  command("set", settings);
+  command("js", new Date());
+  command("config", code, settings);
   const el = document.createElement("script");
   el.src =
     "https://www.googletagmanager.com/gtag/js?id=" + code + "&l=whAnalytics";
