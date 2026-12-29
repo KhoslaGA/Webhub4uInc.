@@ -19,9 +19,6 @@ async function isolate(page) {
   return { offsite, posts };
 }
 
-// The layout's Google Fonts stylesheet (pre-existing; self-hosting is PR #10)
-// is aborted like everything else; any other off-site request fails the test.
-const unexpectedOffsite = ({ offsite }) => offsite.filter((url) => !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url));
 
 // --- ROI calculator: roi_calc_complete must count deliberate use once ------
 const roiCounts = (page) => page.evaluate(() => {
@@ -80,7 +77,7 @@ for (const [path, scope] of [["/roi", "main"], ["/ai-receptionist#roi", "#roi"]]
     expect(repeated.dataLayer, "events after repeated changes").toBe(1);
     expect(repeated.events.filter((event) => event.first_interaction === false), "events reported as not-first").toEqual([]);
     expect({ gtag: repeated.gtag, fbq: repeated.fbq }, "each local sink saw the same single event").toEqual({ gtag: 1, fbq: 1 });
-    expect(unexpectedOffsite(network), "off-site requests other than the layout's font stylesheet").toEqual([]);
+    expect(network.offsite, "off-site requests").toEqual([]);
     expect(network.posts).toEqual([]);
   });
 
@@ -101,7 +98,7 @@ for (const [path, scope] of [["/roi", "main"], ["/ai-receptionist#roi", "#roi"]]
     expect(settled.events[0]).toEqual({ first_interaction: true, ...values, close_rate: 40 });
     await page.clock.runFor(30_000);
     expect((await roiCounts(page)).dataLayer, "no late duplicate").toBe(1);
-    expect(unexpectedOffsite(network), "off-site requests other than the layout's font stylesheet").toEqual([]);
+    expect(network.offsite, "off-site requests").toEqual([]);
     expect(network.posts).toEqual([]);
   });
 }
@@ -142,7 +139,7 @@ for (const path of DRAFT_PATHS) test(`seven blank names are refused and seven va
   expect.soft(counts).toEqual({ blankDrafts: 0, blankCopies: 0, validDrafts: 7, validCopies: 7 });
   for (const r of blank) { expect.soft(r.valid, `blank ${r.value} must be invalid`).toBe(false); expect.soft(r.status, `blank ${r.value} must claim nothing`).toBeNull(); }
   for (const [index, r] of valid.entries()) expect.soft(r.nameLine, `valid ${r.value}`).toBe(VALID_NAMES[index].trim());
-  expect(unexpectedOffsite(network), "off-site requests other than the layout's font stylesheet").toEqual([]);
+  expect(network.offsite, "off-site requests").toEqual([]);
   expect(network.posts).toEqual([]);
 });
 
