@@ -2,8 +2,7 @@ import { test, expect } from "@playwright/test";
 
 // WH-ROI-01. Synthetic only: gtag/fbq are local recorders and every non-local
 // request is aborted and counted, so nothing reaches analytics, ads or any
-// provider. The layout's Google Fonts stylesheet (pre-existing; self-hosting
-// is PR #10) is the one expected off-site attempt.
+// provider. All fonts must load locally.
 async function isolate(page) {
   const offsite = [];
   const posts = [];
@@ -16,7 +15,6 @@ async function isolate(page) {
   });
   return { offsite, posts };
 }
-const unexpectedOffsite = ({ offsite }) => offsite.filter((url) => !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url));
 
 const PAGES = [["/roi", "main"], ["/ai-receptionist#roi", "#roi"]];
 const M = "\u2212";
@@ -112,7 +110,7 @@ for (const [path, scope] of PAGES) {
             && (e.lowInvalid === undefined || e.lowInvalid === r.low.invalid) && (e.baseInvalid === undefined || e.baseInvalid === r.base.invalid);
           return ok ? "match" : JSON.stringify(r);
         }, { message: scenario.name, timeout: 5000 }).toBe("match");
-        expect(unexpectedOffsite(network)).toEqual([]);
+        expect(network.offsite).toEqual([]);
         expect(network.posts).toEqual([]);
       });
     }
@@ -169,7 +167,7 @@ for (const [path, scope] of PAGES) {
       await page.clock.runFor(30_000);
       expect(await roiEvents(page), "no double count").toMatchObject({ dataLayer: 1, gtag: 1, fbq: 1 });
       console.log(`[wh-roi-01 ${path}] keyboard run events: ${JSON.stringify({ ...(await roiEvents(page)), events: undefined })}`);
-      expect(unexpectedOffsite(network)).toEqual([]);
+      expect(network.offsite).toEqual([]);
       expect(network.posts).toEqual([]);
     });
 
@@ -210,7 +208,7 @@ for (const [path, scope] of PAGES) {
         }
         expect(new Set(boxes.map((box) => box.top)).size).toBe(width <= 390 ? 3 : 1);
         expect(await caseInput("base").evaluate((el) => parseFloat(getComputedStyle(el).fontSize)), "no iOS zoom on focus").toBeGreaterThanOrEqual(16);
-        expect(unexpectedOffsite(network)).toEqual([]);
+        expect(network.offsite).toEqual([]);
         expect(network.posts).toEqual([]);
       });
     }
